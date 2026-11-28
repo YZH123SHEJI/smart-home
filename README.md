@@ -1,7 +1,6 @@
 # smart-home[smart_home_README.md](https://github.com/user-attachments/files/35544252/smart_home_README.md)
 # 小管家 - LangChain 家庭助手 Agent
 
-复刻 CSDN《Langchain 家庭助手 Agent》教程，用 LangChain 1.x + 通义千问重写（原文是 0.x 老 API，已无法运行）。
 
 ## 运行
 
@@ -24,16 +23,7 @@ smart_home/
 └── main.py       # 终端交互入口
 ```
 
-## 原文 API 与新版对照
 
-| 原文（LangChain 0.x） | 本项目（1.x） |
-|---|---|
-| `from langchain.agents import Tool` | `from langchain_core.tools import @tool` |
-| `ChatOpenAI(temperature=0)` | `ChatTongyi(model="qwen-plus")` |
-| `initialize_agent(..., agent="chat-conversational-react-description")` | `create_agent(model=..., tools=..., system_prompt=...)` |
-| `ConversationBufferMemory` | `InMemorySaver` + `thread_id` |
-
-另外修复了原文 `provide_suggestions()` 的 bug：`get_temperature().split()[2] > "25"` 是字符串比较（取到的是 `"is"`），改为数值比较 `home.temperature > 25`。
 
 ## 已验证（真实 API）
 
